@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pizzaria do Diego - Sistema de Pedidos</title>
+  <link rel="stylesheet" href="style.css">
+  <link href='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css' rel='stylesheet' />
+</head>
+<body>
+  <header>
+    <h1>Pizzaria do Diego</h1>
+    <p>Controle de pedidos e entregas 🍕</p>
+  </header>
+
+  <section class="formulario">
+    <h2>Faça seu Pedido</h2>
+    <form>
+      <label>Nome:</label>
+      <input type="text" name="nome" required>
+
+      <label>Endereço:</label>
+      <input type="text" name="endereco" required>
+
+      <label>Sabor:</label>
+      <select name="sabor">
+        <option>Calabresa</option>
+        <option>Marguerita</option>
+        <option>Quatro Queijos</option>
+      </select>
+
+      <label>Tamanho:</label>
+      <div class="radio-group">
+        <label><input type="radio" name="tamanho" value="M"> Média</label>
+        <label><input type="radio" name="tamanho" value="G"> Grande</label>
+      </div>
+
+      <button type="submit">Enviar Pedido</button>
+    </form>
+  </section>
+
+  <section class="grafico">
+    <h2>Status dos Pedidos</h2>
+    <canvas id="graficoPedidos" width="400" height="200"></canvas>
+  </section>
+
+  <section class="calendario">
+    <h2>Calendário de Entregas</h2>
+    <div id="calendar"></div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Pizzaria do Diego 🍕</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js'></script>
+  <script>
+    // Gráfico com Chart.js
+    const ctx = document.getElementById('graficoPedidos').getContext('2d');
+    const grafico = new Chart(ctx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Entregues', 'Perdidos', 'Cancelados'],
+        datasets: [{
+          label: 'Pedidos',
+          data: [120, 20, 10],
+          backgroundColor: ['#2e7d32', '#c62828', '#f9a825']
+        }]
+      }
+    });
+
+    // Calendário com FullCalendar
+    document.addEventListener('DOMContentLoaded', function() {
+      const calendarEl = document.getElementById('calendar');
+      const calendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: 'dayGridMonth',
+        events: [
+          { title: '12 entregues', date: '2025-08-01' },
+          { title: '2 perdidos (chuva)', date: '2025-08-02' },
+          { title: '1 cancelado (ausente)', date: '2025-08-03' },
+        ]
+      });
+      calendar.render();
+    });
+  </script>
+</body>
+</html>
